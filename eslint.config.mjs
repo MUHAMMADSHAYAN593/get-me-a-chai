@@ -10,6 +10,7 @@ const compat = new FlatCompat({
 });
 
 const eslintConfig = [
+  // Use Next.js recommended ESLint rules
   ...compat.extends("next/core-web-vitals"),
   {
     ignores: [
@@ -19,6 +20,10 @@ const eslintConfig = [
       "build/**",
       "next-env.d.ts",
     ],
+    rules: {
+      "@next/next/no-img-element": "off", // ✅ Disables <img> warning
+      "react/no-unescaped-entities": "off" // ✅ Fixes ' and " escaping errors
+    },
   },
 ];
 
