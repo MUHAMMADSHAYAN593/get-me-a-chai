@@ -18,10 +18,19 @@ const Page = () => {
   const router = useRouter();
 
   useEffect(() => {
-    if (status === "authenticated") {
-      router.push("/dashboard");
-    }
-  }, [status, router]);
+  if (status === "authenticated") {
+    router.push("/dashboard");
+  }
+}, [status, router]);
+
+if (status === "loading") {
+  return (
+    <div className="flex justify-center items-center h-screen text-white">
+      Loading...
+    </div>
+  );
+}
+
 
 //   if (status === "loading") {
 //     return <p className="text-center mt-10">Loading...</p>;
